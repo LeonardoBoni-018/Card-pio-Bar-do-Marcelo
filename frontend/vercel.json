@@ -6,12 +6,12 @@
   "rewrites": [
     {
       "source": "/api/fast/:path*",
-      "has": [{ "type": "host", "value": "demo-cardapio.vercel.app" }],
+      "has": [{ "type": "host", "value": "bardomarcelo-demo.vercel.app" }],
       "destination": "https://cardapio-demo-api.onrender.com/api/:path*"
     },
     {
       "source": "/api/:path*",
-      "has": [{ "type": "host", "value": "demo-cardapio.vercel.app" }],
+      "has": [{ "type": "host", "value": "bardomarcelo-demo.vercel.app" }],
       "destination": "https://cardapio-demo-api.onrender.com/api/:path*"
     },
     { "source": "/api/:path((?!fast/).*)", "destination": "https://bar-do-marcelo-api.onrender.com/api/:path*" },
