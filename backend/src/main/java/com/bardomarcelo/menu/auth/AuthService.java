@@ -3,7 +3,6 @@ package com.bardomarcelo.menu.auth;
 import com.bardomarcelo.menu.common.InvalidCredentialsException;
 import com.bardomarcelo.menu.common.TooManyAttemptsException;
 import com.bardomarcelo.menu.config.AppProperties;
-import com.bardomarcelo.menu.config.FeatureProperties;
 import com.bardomarcelo.menu.config.SecurityConfig;
 import java.time.Duration;
 import java.time.Instant;
@@ -19,23 +18,21 @@ import org.springframework.stereotype.Service;
 @Service
 public class AuthService {
 
-    private final AppUserRepository users;
+    private final AdminUserRepository users;
     private final PasswordEncoder encoder;
     private final JwtEncoder jwtEncoder;
     private final LoginRateLimiter limiter;
     private final Duration ttl;
-    private final FeatureProperties features;
     /** Hash descartável: mantém o tempo de resposta igual para usuário inexistente. */
     private final String dummyHash;
 
-    AuthService(AppUserRepository users, PasswordEncoder encoder, JwtEncoder jwtEncoder,
-                LoginRateLimiter limiter, AppProperties props, FeatureProperties features) {
+    AuthService(AdminUserRepository users, PasswordEncoder encoder, JwtEncoder jwtEncoder,
+                LoginRateLimiter limiter, AppProperties props) {
         this.users = users;
         this.encoder = encoder;
         this.jwtEncoder = jwtEncoder;
         this.limiter = limiter;
         this.ttl = props.jwt().ttl();
-        this.features = features;
         this.dummyHash = encoder.encode("dummy-password");
     }
 
@@ -43,31 +40,23 @@ public class AuthService {
         if (limiter.isBlocked(clientKey)) {
             throw new TooManyAttemptsException();
         }
-        AppUser user = users.findByUsername(request.username()).orElse(null);
+        AdminUser user = users.findByUsername(request.username()).orElse(null);
         boolean ok = encoder.matches(request.password(), user == null ? dummyHash : user.getPasswordHash());
-        if (user == null || !ok || !canSignIn(user)) {
+        if (user == null || !ok) {
             limiter.recordFailure(clientKey);
             throw new InvalidCredentialsException();
         }
         limiter.reset(clientKey);
-        return issueToken(user);
+        return issueToken(user.getUsername());
     }
 
-    /** Garçom desativado, ou com a funcionalidade de comandas desligada, não entra (mesma resposta de senha errada). */
-    private boolean canSignIn(AppUser user) {
-        if (!user.isActive()) return false;
-        return user.getRole() != UserRole.GARCOM || features.comandas();
-    }
-
-    private TokenResponse issueToken(AppUser user) {
+    private TokenResponse issueToken(String username) {
         Instant now = Instant.now();
         JwtClaimsSet claims = JwtClaimsSet.builder()
-                .subject(user.getUsername())
+                .subject(username)
                 .issuedAt(now)
                 .expiresAt(now.plus(ttl))
-                .claim(SecurityConfig.ROLES_CLAIM, List.of(user.getRole().name()))
-                .claim(SecurityConfig.USER_ID_CLAIM, user.getId())
-                .claim(SecurityConfig.NAME_CLAIM, user.getDisplayName())
+                .claim("roles", List.of(SecurityConfig.ROLE_ADMIN))
                 .build();
         String token = jwtEncoder.encode(JwtEncoderParameters.from(JwsHeader.with(MacAlgorithm.HS256).build(), claims)).getTokenValue();
         return new TokenResponse(token, "Bearer", ttl.toSeconds());

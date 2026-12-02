@@ -1,5 +1,5 @@
 import { fastReadsEnabled, request } from './client'
-import type { SalesReport, AddItemInput, AdminItem, Comanda, ComandaListItem, ComandaStatus, ServiceMenuCategory, Category, DiningTable, ItemInput, ItemSearch, MenuCategory, Page, TableInput, TableOverview, TokenResponse, Waiter, WaiterInput } from './types'
+import type { AdminItem, Category, ItemInput, ItemSearch, MenuCategory, Page, TokenResponse } from './types'
 
 /**
  * Cardápio público. Com as leituras rápidas ligadas, tenta primeiro a função da Vercel (não dorme) e, se falhar
@@ -61,48 +61,3 @@ export function uploadImage(file: File) {
   form.append('file', file)
   return request<{ filename: string; url: string }>('/api/admin/images', { method: 'POST', form, auth: true })
 }
-
-// ---- Comandas (atrás da chave VITE_FEATURE_COMANDAS) ----
-export const listTables = () => request<DiningTable[]>('/api/admin/mesas', { auth: true })
-export const createTable = (input: TableInput) => request<DiningTable>('/api/admin/mesas', { method: 'POST', json: input, auth: true })
-export const createTablesBatch = (quantity: number, prefix?: string) =>
-  request<DiningTable[]>('/api/admin/mesas/lote', { method: 'POST', json: { quantity, prefix }, auth: true })
-export const updateTable = (id: number, input: TableInput) => request<DiningTable>(`/api/admin/mesas/${id}`, { method: 'PUT', json: input, auth: true })
-export const deleteTable = (id: number) => request<void>(`/api/admin/mesas/${id}`, { method: 'DELETE', auth: true })
-
-export const listWaiters = () => request<Waiter[]>('/api/admin/garcons', { auth: true })
-export const createWaiter = (input: WaiterInput) => request<Waiter>('/api/admin/garcons', { method: 'POST', json: input, auth: true })
-export const updateWaiter = (id: number, input: WaiterInput) => request<Waiter>(`/api/admin/garcons/${id}`, { method: 'PUT', json: input, auth: true })
-
-/** Mesas ativas, para o garçom. */
-export const listServiceTables = () => request<TableOverview[]>('/api/pedidos/mesas', { auth: true })
-
-export const getServiceMenu = () => request<ServiceMenuCategory[]>('/api/pedidos/cardapio', { auth: true })
-export const getComanda = (id: number) => request<Comanda>(`/api/pedidos/comandas/${id}`, { auth: true })
-export const openComanda = (tableId: number, label?: string, people?: number) =>
-  request<Comanda>('/api/pedidos/comandas', { method: 'POST', json: { tableId, label, people }, auth: true })
-export const updateComanda = (id: number, label: string | undefined, people: number | undefined) =>
-  request<Comanda>(`/api/pedidos/comandas/${id}`, { method: 'PATCH', json: { label, people }, auth: true })
-export const addComandaItem = (id: number, input: AddItemInput) => request<Comanda>(`/api/pedidos/comandas/${id}/itens`, { method: 'POST', json: input, auth: true })
-export const updateComandaItem = (id: number, itemId: number, quantity: number, note?: string | null) =>
-  request<Comanda>(`/api/pedidos/comandas/${id}/itens/${itemId}`, { method: 'PATCH', json: { quantity, note: note ?? undefined }, auth: true })
-export const removeComandaItem = (id: number, itemId: number) => request<Comanda>(`/api/pedidos/comandas/${id}/itens/${itemId}`, { method: 'DELETE', auth: true })
-export const moveComanda = (id: number, tableId: number) => request<Comanda>(`/api/pedidos/comandas/${id}/mover`, { method: 'POST', json: { tableId }, auth: true })
-export const mergeComanda = (id: number, fromComandaId: number) =>
-  request<Comanda>(`/api/pedidos/comandas/${id}/juntar`, { method: 'POST', json: { fromComandaId }, auth: true })
-export const closeComanda = (id: number, discount: number, people?: number) =>
-  request<Comanda>(`/api/pedidos/comandas/${id}/fechar`, { method: 'POST', json: { discount, people }, auth: true })
-export const discardComanda = (id: number) => request<Comanda>(`/api/pedidos/comandas/${id}/descartar`, { method: 'POST', auth: true })
-
-export function listAdminComandas(params: { status?: ComandaStatus[]; de?: string; ate?: string }) {
-  const q = new URLSearchParams()
-  params.status?.forEach((s) => q.append('status', s))
-  if (params.de) q.set('de', params.de)
-  if (params.ate) q.set('ate', params.ate)
-  return request<ComandaListItem[]>(`/api/admin/comandas?${q}`, { auth: true })
-}
-export const reopenComanda = (id: number) => request<Comanda>(`/api/admin/comandas/${id}/reabrir`, { method: 'POST', auth: true })
-export const cancelComanda = (id: number, reason?: string) => request<Comanda>(`/api/admin/comandas/${id}/cancelar`, { method: 'POST', json: { reason }, auth: true })
-
-export const getSalesReport = (de: string, ate: string) => request<SalesReport>(`/api/admin/relatorios?de=${de}&ate=${ate}`, { auth: true })
-export const downloadSalesSheet = (de: string, ate: string) => request<Blob>(`/api/admin/relatorios/planilha?de=${de}&ate=${ate}`, { auth: true, blob: true })
