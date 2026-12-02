@@ -5,7 +5,8 @@ import { defineConfig } from 'vitest/config'
 // Ambiente de testes das comandas: o build da branch feature/comandas na Vercel liga a área nova e desliga as
 // leituras rápidas (que leem o banco de produção). O /api desse ambiente vai para a API de testes pelo vercel.json
 // (regra do host bardomarcelo-teste.vercel.app). Nas outras branches, inclusive a de produção, nada muda.
-if (process.env.VERCEL_GIT_COMMIT_REF === 'feature/comandas') {
+// O ambiente de demonstração (branch demo) funciona do mesmo jeito, com a API de demonstração.
+if (['feature/comandas', 'demo'].includes(process.env.VERCEL_GIT_COMMIT_REF ?? '')) {
   process.env.VITE_FEATURE_COMANDAS ??= '1'
   process.env.VITE_FAST_READS ??= '0'
 }
