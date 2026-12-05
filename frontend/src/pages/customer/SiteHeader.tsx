@@ -1,10 +1,11 @@
 import { LogoName } from '../../components/Logo'
 import { KitchenStatus } from './KitchenStatus'
+import { OrderNotice } from './OrderNotice'
 
 /**
  * Cabeçalho compacto e fixo no topo: toldo listrado, nome do bar e o selo de horário da cozinha.
  * Antes o logo gigante ocupava a primeira tela inteira; agora o cardápio começa logo abaixo e a marca
- * e o horário continuam visíveis enquanto o cliente rola.
+ * e o horário continuam visíveis enquanto o cliente rola. Embaixo, a faixa fixa "chame um atendente".
  */
 export function SiteHeader() {
   return (
@@ -15,6 +16,7 @@ export function SiteHeader() {
         <LogoName alt="Bar do Marcelo — Bar & Mercearia Planalto" className="h-8 w-auto shrink-0 min-[380px]:h-9 md:h-11" />
         <KitchenStatus />
       </div>
+      <OrderNotice />
     </header>
   )
 }

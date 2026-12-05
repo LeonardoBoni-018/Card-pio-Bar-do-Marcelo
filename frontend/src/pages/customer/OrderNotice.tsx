@@ -1,8 +1,9 @@
 import { Icon } from '../../components/ui/Icon'
 
 /**
- * Aviso fixo no topo do cardápio: o site é só para consulta e o pedido é feito com o atendente.
- * Fica logo abaixo da busca, antes das categorias, para ser lido assim que a página abre.
+ * Aviso de que o pedido é feito com o atendente (o site é só para consulta).
+ * - padrão: faixa fina dentro do cabeçalho fixo, então continua visível enquanto o cliente rola;
+ * - compact: linha curta dentro da janela de detalhes do item.
  */
 export function OrderNotice({ compact = false }: { compact?: boolean }) {
   if (compact) {
@@ -14,14 +15,14 @@ export function OrderNotice({ compact = false }: { compact?: boolean }) {
     )
   }
   return (
-    <aside aria-label="Como fazer o pedido" className="flex animate-fade-in items-center gap-3 rounded-2xl bg-sol-100 p-4 shadow-sm ring-1 ring-sol-500">
-      <span className="flex size-11 shrink-0 items-center justify-center rounded-full bg-brasa-600 text-white shadow-sm" aria-hidden="true">
-        <Icon name="bell" className="size-6" />
-      </span>
-      <div className="min-w-0">
-        <p className="text-base font-extrabold leading-tight text-tinta-900">Para fazer seu pedido, chame um atendente</p>
-        <p className="mt-0.5 text-sm text-tinta-700">Este cardápio é só para consulta.</p>
-      </div>
+    <aside aria-label="Como fazer o pedido" className="border-t border-sol-500/60 bg-sol-100">
+      <p className="mx-auto flex h-9 max-w-3xl items-center justify-center gap-2 px-4 text-sm font-extrabold text-tinta-900">
+        <span className="flex size-6 shrink-0 items-center justify-center rounded-full bg-brasa-600 text-white" aria-hidden="true">
+          <Icon name="bell" className="size-3.5" />
+        </span>
+        <span className="max-[399px]:hidden">Para fazer seu pedido, chame um atendente</span>
+        <span className="min-[400px]:hidden">Para pedir, chame um atendente</span>
+      </p>
     </aside>
   )
 }

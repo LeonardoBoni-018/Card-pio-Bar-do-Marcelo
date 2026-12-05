@@ -6,7 +6,6 @@ describe('OrderNotice', () => {
     render(<OrderNotice />)
     const aviso = screen.getByRole('complementary', { name: 'Como fazer o pedido' })
     expect(aviso).toHaveTextContent('Para fazer seu pedido, chame um atendente')
-    expect(aviso).toHaveTextContent('Este cardápio é só para consulta.')
   })
 
   it('versão curta (janela do item)', () => {
