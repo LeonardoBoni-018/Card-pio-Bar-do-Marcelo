@@ -26,7 +26,7 @@ describe('KitchenStatus (selo fixo do cabeçalho)', () => {
     expect(within(dialog).getByText('Terça a sexta')).toBeInTheDocument()
     expect(within(dialog).getByText('15:30 às 22:00')).toBeInTheDocument()
     expect(within(dialog).getByText('Sábado')).toBeInTheDocument()
-    expect(within(dialog).getByText('10:30 às 17:00')).toBeInTheDocument()
+    expect(within(dialog).getByText('11:30 às 17:00')).toBeInTheDocument()
     expect(within(within(dialog).getByText('Terça a sexta').closest('li')!).getByText('hoje')).toBeInTheDocument()
     expect(within(within(dialog).getByText('Sábado').closest('li')!).queryByText('hoje')).toBeNull()
 

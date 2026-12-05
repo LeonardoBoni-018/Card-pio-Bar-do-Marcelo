@@ -10,6 +10,7 @@ import { useSlow } from '../../lib/useSlow'
 import { KitchenHoursList } from './KitchenStatus'
 import { SiteHeader } from './SiteHeader'
 import { CategoryNav } from './CategoryNav'
+import { OrderNotice } from './OrderNotice'
 import { ItemDialog } from './ItemDialog'
 import { MenuItemRow } from './MenuItemRow'
 
@@ -118,6 +119,9 @@ export default function MenuPage() {
                 <Icon name="close" className="size-5" />
               </button>
             )}
+          </div>
+          <div className="mt-4">
+            <OrderNotice />
           </div>
         </div>
 

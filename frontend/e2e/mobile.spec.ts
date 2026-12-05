@@ -72,7 +72,7 @@ test.describe('cliente no celular', () => {
     await expect(dialog).toContainText('Terça a sexta')
     await expect(dialog).toContainText('15:30 às 22:00')
     await expect(dialog).toContainText('Sábado')
-    await expect(dialog).toContainText('10:30 às 17:00')
+    await expect(dialog).toContainText('11:30 às 17:00')
     await dialog.getByRole('button', { name: 'Fechar' }).click()
   })
 })

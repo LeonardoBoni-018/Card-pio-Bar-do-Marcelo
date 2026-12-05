@@ -12,6 +12,12 @@ const oldCache = (data: typeof menu) => localStorage.setItem('bdm.menu.v1', JSON
 const serve = (data = menu) => server.use(http.get(`${API}/api/menu`, () => HttpResponse.json(data)))
 
 describe('MenuPage (cliente)', () => {
+  it('mostra o aviso de que o pedido é feito com o atendente', async () => {
+    serve()
+    renderApp(<MenuPage />)
+    expect(await screen.findByRole('complementary', { name: 'Como fazer o pedido' })).toHaveTextContent('chame um atendente')
+  })
+
   it('mostra o cardápio agrupado por categoria, com preço em reais e destaque', async () => {
     serve()
     renderApp(<MenuPage />)

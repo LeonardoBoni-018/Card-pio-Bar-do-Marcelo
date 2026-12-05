@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react'
 import type { PublicItem } from '../../api/types'
 import { PriceTag } from '../../components/ui/PriceTag'
+import { OrderNotice } from './OrderNotice'
 import { IconFilled } from '../../components/ui/Icon'
 import { ItemPhoto } from './MenuItemRow'
 
@@ -42,10 +43,13 @@ export function ItemDialog({ item, onClose }: { item: PublicItem | null; onClose
               <p className="rounded-lg bg-sol-100 px-2 text-2xl font-extrabold tabular-nums text-brasa-700 ring-1 ring-sol-500"><PriceTag price={item.price} unit={item.priceUnit} /></p>
             </div>
             {item.description && <p className="mt-3 text-lg leading-snug text-tinta-700">{item.description}</p>}
+            <div className="mt-5">
+              <OrderNotice compact />
+            </div>
             <button
               type="button"
               onClick={onClose}
-              className="press mt-6 min-h-12 w-full rounded-xl bg-brasa-600 px-4 py-3 text-base font-bold text-white active:bg-brasa-700"
+              className="press mt-4 min-h-12 w-full rounded-xl bg-brasa-600 px-4 py-3 text-base font-bold text-white active:bg-brasa-700"
             >
               Fechar
             </button>

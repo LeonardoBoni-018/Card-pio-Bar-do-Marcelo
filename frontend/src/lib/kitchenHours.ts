@@ -11,7 +11,7 @@ export interface Shift {
 
 export const KITCHEN_SHIFTS: Shift[] = [
   { days: [2, 3, 4, 5], label: 'Terça a sexta', open: '15:30', close: '22:00' },
-  { days: [6], label: 'Sábado', open: '10:30', close: '17:00' },
+  { days: [6], label: 'Sábado', open: '11:30', close: '17:00' },
 ]
 
 const DAY_NAMES = ['domingo', 'segunda', 'terça', 'quarta', 'quinta', 'sexta', 'sábado']
